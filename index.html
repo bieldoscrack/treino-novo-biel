@@ -1,0 +1,279 @@
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Projeto Shape — Biel (App de Treino)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071029; --surface:#0b1220; --card:#0f1724; --accent:#ff2d2d; --accent-2:#b30000; --muted:#98a8b6;
+      --glass: rgba(255,255,255,0.03); --success:#16a34a; --radius:14px; --gap:14px;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg), #0f1724);color:#e9f0fb;-webkit-font-smoothing:antialiased}
+
+    /* Layout container */
+    .wrap{max-width:920px;margin:18px auto;padding:18px}
+    header{display:flex;gap:16px;align-items:flex-start}
+
+    /* Brand */
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:74px;height:74px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:34px;flex:0 0 auto}
+    .title{line-height:1}
+    .title h1{margin:0;font-size:20px;font-weight:800}
+    .title p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:420px}
+    .badge{margin-left:auto;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:12px;color:#071029;font-weight:800;font-size:12px}
+
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px;border-radius:var(--radius);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+
+    /* Top controls */
+    .days{display:flex;gap:10px;flex-wrap:nowrap;overflow:auto;padding-bottom:6px}
+    .pill{flex:0 0 auto;padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);min-width:78px;text-align:center;color:var(--muted);font-weight:600}
+    .pill.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071029}
+
+    /* Progress visual */
+    .progress-row{display:flex;gap:12px;align-items:center}
+    .progress-info{flex:1}
+    .progress-bar{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
+
+    /* Exercise list */
+    .exercise{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,0.01)}
+    .ex-left{display:flex;gap:12px;align-items:center;min-width:0}
+    .checkwrap{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.02)}
+    .checkwrap input{width:20px;height:20px}
+    .ex-title{min-width:0}
+    .ex-title strong{display:block;font-size:15px}
+    .ex-title .meta{color:var(--muted);font-size:13px}
+    .status{padding:6px 8px;border-radius:10px;font-size:12px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Timer and controls */
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071029}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive adjustments */
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;}
+      .logo{width:64px;height:64px;font-size:28px}
+      .badge{display:none}
+      .title p{max-width:100%}
+    }
+
+    @media (max-width:420px){
+      .wrap{padding:12px}
+      .logo{width:58px;height:58px}
+      .pill{min-width:68px;padding:9px 12px}
+      .exercise{padding:10px}
+      .checkwrap{width:38px;height:38px}
+    }
+
+    .days{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">B</div>
+        <div class="title">
+          <h1>Projeto Shape — <span style="color:var(--accent)">Biel</span></h1>
+          <p>App offline de treino. Marca os exercícios como feitos e o app salva no celular. Criador — bielzin sem alma</p>
+        </div>
+      </div>
+      <div class="badge">MONSTRO MODE</div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="min-width:0">
+              <div style="color:var(--muted);font-size:13px">Treino atual</div>
+              <div style="font-weight:800;font-size:16px;">Segunda – Peito + Tríceps</div>
+            </div>
+            <div style="text-align:right;color:var(--muted);min-width:120px">
+              <div style="font-size:13px">Peso: <strong style="color:#fff">Indefinido</strong></div>
+              <div style="font-size:13px">Objetivo: <strong style="color:#fff">+massa</strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px" class="days" id="daysRow">
+            <!-- pills injected here -->
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="color:var(--muted);font-size:13px">Progresso hoje</div>
+                <div id="todayCount" style="font-weight:800">0/7</div>
+              </div>
+              <div style="margin-top:8px" class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+            </div>
+
+            <div style="width:140px;flex:0 0 140px">
+              <button class="btn primary" id="exportBtn" style="width:100%">Exportar</button>
+              <button class="btn ghost" id="resetBtn" style="width:100%;margin-top:8px">Resetar Semana</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="exerciseList" style="margin-top:14px"></div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Timer do treino</div>
+              <div style="color:var(--muted);font-size:13px">Use entre séries</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn ghost" id="startTimer">Iniciar 60s</button>
+              <div id="timerDisplay" style="color:var(--muted);font-weight:800">00:00</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Instruções rápidas</h3>
+          <ol style="color:var(--muted);font-size:13px;padding-left:18px;margin:8px 0">
+            <li>Escolhe o dia no topo.</li>
+            <li>Clica no link do vídeo pra ver a execução.</li>
+            <li>Marca o checkbox quando terminar o exercício.</li>
+            <li>Progresso salva no aparelho (offline).</li>
+          </ol>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0"/>
+          <div style="color:var(--muted);font-size:13px">Dicas:</div>
+          <ul style="color:var(--muted);font-size:13px;margin-top:8px;padding-left:18px">
+            <li>Subir carga +0.5–1kg por semana.</li>
+            <li>Proteína no pós-treino (ovos/peito).</li>
+            <li>Dorme bem pra crescer.</li>
+          </ul>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn ghost" id="downloadData">Baixar JSON</button>
+            <input type="file" id="fileInput" style="display:none" accept="application/json" />
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div style="color:var(--muted);font-size:13px">App otimizado para iPhone. Use "Adicionar à Tela de Início" para ter atalho.</div>
+    </footer>
+  </div>
+
+  <script>
+    const plan = {
+      'Segunda – Peito + Tríceps': [
+        {id: 's1', name:'Supino reto', sets:'4x 8–12', video:'https://www.tiktok.com/search?q=supino%20reto&t=1765240761360'},
+        {id: 's2', name:'Supino inclinado halter', sets:'3x 8–12', video:'https://www.tiktok.com/search?q=supino%20inclinado%20com%20halter&t=1765240725029'},
+        {id: 's3', name:'Crucifixo com halter', sets:'3x 12', video:'https://www.tiktok.com/search?q=Crucifixo%20com%20halter&t=1765242299039'},
+        {id: 's5', name:'Crucifixo Maquina', sets:'3x 12–15', video:'https://www.tiktok.com/@marombaniacos/video/7560529018630540600?q=crossover%20na%20maquina&t=1765241002604'},
+        {id: 's6', name:'Tríceps corda', sets:'3x 10–12', video:'https://www.tiktok.com/search?q=triceps%20corda&t=1765241073523'},
+        {id: 's7', name:'Tríceps testa', sets:'3x 10–12', video:'https://www.tiktok.com/@treinadorrafa/video/7349628998080531718'}
+      ],
+      'Terça – Costas + Bíceps': [
+        {id: 't1', name:'Puxada frente / Barra fixa', sets:'4x 8–12', video:'https://www.tiktok.com/search?q=Puxada%20frente%20%2F%20Barra%20fixa&t=1765242379969'},
+        {id: 't2', name:'Remada baixa', sets:'3x 10–12', video:'https://www.tiktok.com/search?q=Remada%20baixa&t=1765242394369'},
+        {id: 't3', name:'Remada unilateral', sets:'3x 10–12', video:'https://www.tiktok.com/search?q=Remada%20unilateral&t=1765242410728'},
+        {id: 't4', name:'Puxada neutra', sets:'3x 12', video:'https://www.tiktok.com/search?q=Puxada%20neutra&t=1765242424068'},
+        {id: 't5', name:'Rosca direta', sets:'3x 8–12', video:'https://www.tiktok.com/search?q=Rosca%20direta&t=1765242440993'},
+        {id: 't6', name:'Rosca alternada', sets:'3x 10–12', video:'https://www.tiktok.com/search?q=Rosca%20alternada&t=1765242454135'}
+      ],
+      'Quinta – Pernas + Glúteo': [
+        {id: 'q1', name:'Agachamento Smith', sets:'4x 8–12', video:'https://www.tiktok.com/search?q=Agachamento%20Smith&t=1765242468503'},
+        {id: 'q2', name:'Leg press 45°', sets:'4x 10–12', video:'https://www.tiktok.com/search?q=Leg%20press%2045&t=1765242480299'},
+        {id: 'q3', name:'Cadeira extensora (drop set)', sets:'3x 12–15', video:'https://www.tiktok.com/search?q=Cadeira%20extensora&t=1765242492324'},
+        {id: 'q4', name:'Mesa flexora', sets:'3x 12', video:'https://www.tiktok.com/search?q=Mesa%20flexora&t=1765242504315'},
+        {id: 'q5', name:'Stiff halter', sets:'3x 10–12', video:'https://www.tiktok.com/search?q=Stiff%20halter&t=1765242515729'},
+        {id: 'q7', name:'Panturrilha em pé', sets:'4x 15–20', video:'https://www.tiktok.com/search?q=Panturrilha%20em%20p%C3%A9&t=1765242556403'}
+      ],
+      'Sexta – Ombro + Trapézio + Abdômen': [
+        {id: 'f1', name:'Elevação lateral', sets:'4x 12', video:'https://www.tiktok.com/search?q=Eleva%C3%A7%C3%A3o%20lateral&t=1765242576139'},
+        {id: 'f2', name:'Desenvolvimento militar', sets:'3x 8–12', video:'https://www.tiktok.com/search?q=Desenvolvimento%20militar&t=1765242588689'},
+        {id: 'f3', name:'Elevação frontal', sets:'3x 12', video:'https://www.tiktok.com/search?q=Eleva%C3%A7%C3%A3o%20frontal&t=1765242608459'},
+        {id: 'f4', name:'Remada alta', sets:'3x 10', video:'https://www.tiktok.com/search?q=Remada%20alta&t=1765242618317'},
+        {id: 'f5', name:'Encolhimento trapézio', sets:'3x 12', video:'https://www.tiktok.com/search?q=Encolhimento%20trap%C3%A9zio&t=1765242636092'},
+        {id: 'f6', name:'Prancha isometria', sets:'3x 30s', video:'https://www.tiktok.com/search?q=Prancha%20isometria&t=1765242660306'},
+        {id: 'f7', name:'Abdominal infra', sets:'3x 15', video:'https://www.tiktok.com/search?q=Abdominal%20infra&t=1765242674614'}
+      ]
+    };
+
+    const days = Object.keys(plan);
+    const daysRow = document.getElementById('daysRow');
+    const exerciseList = document.getElementById('exerciseList');
+    const todayCount = document.getElementById('todayCount');
+    const progressBar = document.getElementById('progressBar');
+    let selectedDay = days[0];
+
+    function storageKey(){ return 'treino_biel_v3'; }
+    function loadData(){ const raw = localStorage.getItem(storageKey()); return raw?JSON.parse(raw):{} }
+    function saveData(d){ localStorage.setItem(storageKey(), JSON.stringify(d)) }
+
+    function buildDays(){ daysRow.innerHTML=''; days.forEach(d=>{ const b = document.createElement('button'); b.className='pill'+(d===selectedDay? ' active':''); b.textContent=d.split(' – ')[0]; b.onclick=()=>{ selectedDay=d; render(); b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }; daysRow.appendChild(b); }) }
+
+    function toggleDone(id){ const data=loadData(); const today=new Date().toISOString().slice(0,10); data[today]=data[today]||{}; data[today][id]=!data[today][id]; saveData(data); render(); }
+
+    function render(){ buildDays(); const list = plan[selectedDay]; exerciseList.innerHTML=''; const data=loadData(); const today=new Date().toISOString().slice(0,10); const todayData=data[today]||{}; list.forEach(ex=>{
+      const el=document.createElement('div'); el.className='exercise card';
+      el.innerHTML = `
+        <div class='ex-left'>
+          <div class='checkwrap'><input type='checkbox' ${todayData[ex.id]? 'checked':''} data-id='${ex.id}' /></div>
+          <div class='ex-title'><strong>${ex.name}</strong><div class='meta'>${ex.sets} • <a class='video-link' href='#' data-web='${ex.video}' data-deep='tiktok://search?q=${encodeURIComponent(ex.name)}'>Ver vídeo</a></div></div>
+        </div>
+        <div class='status'>${todayData[ex.id]? 'feito' : 'pendente'}</div>
+      `;
+      exerciseList.appendChild(el);
+    });
+
+      // attach checkbox handlers
+      exerciseList.querySelectorAll('input[type=checkbox]').forEach(ch=> ch.onchange = ()=> toggleDone(ch.dataset.id));
+
+      // progress
+      const total = list.length; const done = list.filter(ex=> (data[today]||{})[ex.id]).length; todayCount.textContent=`${done}/${total}`; progressBar.style.width = (total? Math.round(done/total*100):0) + '%';
+    }
+
+    document.getElementById('exportBtn').onclick = ()=>{ const data=loadData(); navigator.clipboard.writeText(JSON.stringify(data)).then(()=>alert('Progresso copiado')); }
+    document.getElementById('resetBtn').onclick = ()=>{ if(confirm('Resetar registros salvos?')){ localStorage.removeItem(storageKey()); render(); } }
+    document.getElementById('downloadData').onclick = ()=>{ const data=loadData(); const blob=new Blob([JSON.stringify(data)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='treino_biel_backup.json'; a.click(); URL.revokeObjectURL(url); }
+
+    // timer
+    let timer=null; document.getElementById('startTimer').onclick = ()=>{ if(timer){ clearInterval(timer); timer=null; document.getElementById('timerDisplay').textContent='00:00'; return; } let sec=60; document.getElementById('timerDisplay').textContent='01:00'; timer=setInterval(()=>{ sec--; document.getElementById('timerDisplay').textContent = String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); if(sec<=0){ clearInterval(timer); timer=null; new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play(); } },1000); }
+
+    // init
+    render();
+
+
+// --- Deep link handler: try opening TikTok app, fallback to web if it doesn't open ---
+document.addEventListener('click', function(evt){
+  const a = evt.target.closest && evt.target.closest('.video-link');
+  if(!a) return;
+  evt.preventDefault();
+  const deep = a.dataset.deep;   // tiktok://search?q=...
+  const web = a.dataset.web;     // https web fallback
+  // Try to open the app via deep link
+  // Setting window.location to the deep link will prompt iOS to open the app if installed.
+  // If the app is not installed, after 700ms we navigate to the web fallback.
+  let opened = false;
+  // Some browsers allow direct navigation, so try:
+  window.location = deep;
+  // Fallback to web after timeout (if app didn't open)
+  setTimeout(function(){
+    window.location = web;
+  }, 700);
+});
+// --- end deep link handler ---
+
+  </script>
+</body>
+</html>
